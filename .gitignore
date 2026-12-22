@@ -1,0 +1,15 @@
+# Python and local analysis
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+*.bak
+~$*
+.env
+.env.*
+/analysis/figures/recheck/
+
+# Keep private report drafts out of the public repository.
+/docs/PagedAttention*实验报告*.docx
+!/docs/PagedAttention实验报告（公开版）.docx

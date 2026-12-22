@@ -1,0 +1,4 @@
+
+libgomp: Invalid value for environment variable OMP_NUM_THREADS
+4.57.3
+cuda:0 torch.Size([1, 1, 151936]) torch.bfloat16

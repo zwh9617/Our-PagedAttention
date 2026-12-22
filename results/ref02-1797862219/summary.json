@@ -1,0 +1,67 @@
+{
+  "run_id": "ref02-1797862219",
+  "status": "未验收",
+  "started_at": "2026-12-21T14:10:36.080056+00:00",
+  "deadline_epoch": 1797863745,
+  "request_completed": false,
+  "performance_eligible": false,
+  "manual_review": "依据实际服务日志和对应版本源码复核读页路径",
+  "formal_run_id": "pa02-1797850068",
+  "formal_sha256": "ec051b1b0ebc7e9e974b25f810409cdc9a499c22c1ee01a8b78ede3784b6651d",
+  "model": "/root/autodl-tmp/models/verified-qwen3-4b",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "memory_mib": 24564,
+    "driver": "580.105.08"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "prefix": "/root/autodl-tmp/ref02-env/venv",
+    "torch": "2.13.0+cu130",
+    "cuda": "13.0",
+    "transformers": "5.19.0",
+    "vllm": "0.32.0",
+    "cuda_devices": 1,
+    "name": "NVIDIA GeForce RTX 4090",
+    "memory_mib": 24080,
+    "bf16": true
+  },
+  "vllm_version": "0.32.0",
+  "omp_num_threads": "1",
+  "serve_argv": [
+    "/root/autodl-tmp/ref02-env/venv/bin/vllm",
+    "serve",
+    "/root/autodl-tmp/models/verified-qwen3-4b",
+    "--served-model-name",
+    "Qwen/Qwen3-4B",
+    "--dtype",
+    "bfloat16",
+    "--kv-cache-dtype",
+    "auto",
+    "--kv-cache-memory-bytes",
+    "4294967296",
+    "--block-size",
+    "16",
+    "--max-model-len",
+    "4608",
+    "--tensor-parallel-size",
+    "1",
+    "--generation-config",
+    "vllm",
+    "--no-enable-prefix-caching",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "52145"
+  ],
+  "error": "RuntimeError: 服务退出或模型未就绪，请查阅 server.log",
+  "backend_evidence": [
+    {
+      "line": 16,
+      "name": "FLASH_ATTN",
+      "text": "(EngineCore pid=1428) INFO 12-21 22:11:44 [cuda.py:506] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION']."
+    }
+  ],
+  "finished_at": "2026-12-21T14:12:53.533681+00:00"
+}

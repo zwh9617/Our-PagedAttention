@@ -1,0 +1,106 @@
+{
+  "run_id": "pa02-1797850068",
+  "started_at": "2026-12-21T10:48:24.655288+00:00",
+  "deadline_epoch": 1797863880,
+  "status": "completed",
+  "expected_gpu": "RTX 4090",
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "seed": 42,
+  "cwd": "/root/autodl-tmp/pa02-1797850068/PagedAttention",
+  "vllm": "未验收，reference 失败，详见 reference.log",
+  "steps": [
+    {
+      "name": "gpu",
+      "command": "nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader,nounits",
+      "started_at": "2026-12-21T10:48:24.655484+00:00",
+      "returncode": 0,
+      "seconds": 0.085
+    },
+    {
+      "name": "torch",
+      "command": "/root/miniconda3/bin/python -c '\nimport sys, torch\nsys.path.insert(0, sys.argv[1])\nfrom run02 import check_torch\ncheck_torch(torch, sys.argv[2])\n' /root/autodl-tmp/pa02-1797850068/runner 4090",
+      "started_at": "2026-12-21T10:48:24.742458+00:00",
+      "returncode": 0,
+      "seconds": 2.673
+    },
+    {
+      "name": "dependencies",
+      "command": "/root/miniconda3/bin/python -c '\nfrom pathlib import Path\nfrom importlib.metadata import version\nfrom packaging.version import Version\nimport inference_labs, pytest, prometheus_client, safetensors, transformers\nfrom transformers import AutoModelForCausalLM, AttentionInterface, AttentionMaskInterface\nif not Path(inference_labs.__file__).resolve().is_relative_to((Path.cwd() / \"src\").resolve()):\n    raise RuntimeError(\"没有导入本轮上传包的 src\")\nprint(\"course\", inference_labs.__file__)\nfor name in [\"transformers\", \"prometheus-client\", \"pytest\", \"safetensors\"]:\n    print(name, version(name))\nif (transformers.__version__ != \"4.57.3\" or Version(version(\"pytest\")) < Version(\"8\")\n        or Version(version(\"prometheus-client\")) < Version(\"0.20\")):\n    raise RuntimeError(\"课程依赖版本不符\")\n'",
+      "started_at": "2026-12-21T10:48:27.416152+00:00",
+      "returncode": 0,
+      "seconds": 5.398
+    },
+    {
+      "name": "cpu",
+      "command": "/root/miniconda3/bin/python check_cpu.py",
+      "started_at": "2026-12-21T10:48:32.815340+00:00",
+      "returncode": 0,
+      "seconds": 5.344
+    },
+    {
+      "name": "cli",
+      "command": "/root/miniconda3/bin/python -m inference_labs --help",
+      "started_at": "2026-12-21T10:48:38.161427+00:00",
+      "returncode": 0,
+      "seconds": 0.071
+    },
+    {
+      "name": "verify_model",
+      "command": "/root/miniconda3/bin/python -c '\nimport sys\nfrom pathlib import Path\nsys.path.insert(0, sys.argv[1])\nfrom run02 import verify_snapshot\nverify_snapshot(Path(sys.argv[2]), Path(sys.argv[3]))\n' /root/autodl-tmp/pa02-1797850068/runner /root/autodl-tmp/models/verified-qwen3-4b /root/autodl-tmp/pa02-1797850068/runs/pa02-1797850068/model.json",
+      "started_at": "2026-12-21T10:48:38.234535+00:00",
+      "returncode": 0,
+      "seconds": 10.858
+    },
+    {
+      "name": "forward",
+      "command": "/root/miniconda3/bin/python -c '\nimport sys, torch, transformers\nfrom inference_labs.inference_lab_tools import load_qwen, qwen_forward\nprint(transformers.__version__)\nmodel = load_qwen(sys.argv[1])\nwith torch.inference_mode():\n    y = qwen_forward(model,[1,2,3],logits_to_keep=1).logits\nprint(y.device, y.shape, model.dtype)\nif not y.is_cuda or not torch.isfinite(y).all() or model.dtype != torch.bfloat16:\n    raise RuntimeError(\"Qwen3-4B BF16 CUDA 前向验证失败\")\n' /root/autodl-tmp/models/verified-qwen3-4b",
+      "started_at": "2026-12-21T10:48:49.094378+00:00",
+      "returncode": 0,
+      "seconds": 8.629
+    },
+    {
+      "name": "smoke",
+      "command": "/root/miniconda3/bin/python -m inference_labs 02 --model /root/autodl-tmp/models/verified-qwen3-4b --model-revision 1cfa9a7208912126459214e8b04321603b3df60c --seed 42 --queries 4 --smoke --repeats 1 --output /root/autodl-tmp/pa02-1797850068/runs/pa02-1797850068/02-smoke.json",
+      "started_at": "2026-12-21T10:48:57.724477+00:00",
+      "returncode": 0,
+      "seconds": 9.105
+    },
+    {
+      "name": "verify_smoke",
+      "command": "/root/miniconda3/bin/python /root/autodl-tmp/pa02-1797850068/runner/verify02.py /root/autodl-tmp/pa02-1797850068/runs/pa02-1797850068/02-smoke.json --stage smoke --summary /root/autodl-tmp/pa02-1797850068/runs/pa02-1797850068/smoke-summary.json",
+      "started_at": "2026-12-21T10:49:06.833140+00:00",
+      "returncode": 0,
+      "seconds": 0.064
+    },
+    {
+      "name": "formal",
+      "command": "/root/miniconda3/bin/python -m inference_labs 02 --model /root/autodl-tmp/models/verified-qwen3-4b --model-revision 1cfa9a7208912126459214e8b04321603b3df60c --seed 42 --queries 4 --repeats 3 --output /root/autodl-tmp/pa02-1797850068/runs/pa02-1797850068/02-formal.json",
+      "started_at": "2026-12-21T10:49:06.898932+00:00",
+      "returncode": 0,
+      "seconds": 9.691
+    },
+    {
+      "name": "verify_formal",
+      "command": "/root/miniconda3/bin/python /root/autodl-tmp/pa02-1797850068/runner/verify02.py /root/autodl-tmp/pa02-1797850068/runs/pa02-1797850068/02-formal.json --stage formal --summary /root/autodl-tmp/pa02-1797850068/runs/pa02-1797850068/formal-summary.json",
+      "started_at": "2026-12-21T10:49:16.591790+00:00",
+      "returncode": 0,
+      "seconds": 0.056
+    },
+    {
+      "name": "reference",
+      "command": "/root/miniconda3/bin/python /root/autodl-tmp/pa02-1797850068/runner/collect_reference.py --model /root/autodl-tmp/models/verified-qwen3-4b --output-dir /root/autodl-tmp/pa02-1797850068/runs/pa02-1797850068 --deadline-epoch 1797853156",
+      "started_at": "2026-12-21T10:49:16.648949+00:00",
+      "returncode": 1,
+      "seconds": 1503.72
+    }
+  ],
+  "verified_model": "/root/autodl-tmp/models/verified-qwen3-4b",
+  "device_confirmed": true,
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "memory_mib": 24564,
+    "driver": "580.105.08"
+  },
+  "finished_at": "2026-12-21T11:14:20.370482+00:00"
+}

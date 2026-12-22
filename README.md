@@ -2,11 +2,40 @@
 
 算法设计课程第 02 题。我们用分页 KV Cache 实现注意力计算，比较不同块大小下的时延、容量和多请求分配情况。
 
-先看 [小组分工与交付清单](docs/PagedAttention%20小组分工与交付清单.docx) 和 [第 02 题要求](topics/02-paged-attention.md)。代码、CPU 测试及五个 Token 的原始轨迹已随包提供。GPU 测量、官方后端核对和报告由小组继续完成。
+[实验报告（公开版）](docs/PagedAttention实验报告（公开版）.docx) · [实验提案](docs/PagedAttention%20实验提案.docx) · [GPU 结果解读](analysis/performance/GPU实验结果解读.md) · [vLLM 对照](references/vLLM补跑记录.md) · [组内独立复算包](docs/PagedAttention-组内独立复算包.zip)
 
-## 解压后先跑这一步
+## 实验进度
 
-完整解压 ZIP，进入能看到 `check_cpu.py` 和 `pyproject.toml` 的 `PagedAttention` 文件夹。使用 Python 3.11 或以上版本，环境中有 PyTorch 和 pytest 时，只需执行
+| 内容 | 结果和原始记录 |
+| --- | --- |
+| 分页缓存 | [PagedKV](src/inference_labs/lab02_paged.py) 实现追加、回收与注意力计算。12 项算法测试和 2 项工程检查通过，保留[乱序页表的七条事件](results/02-trace.json)。 |
+| GPU 正确性 | [试跑](results/pa02-1797850068/02-smoke.json)使用 Qwen3-4B 第 0 层真实张量，14 个条件通过检查。试跑用时不参与正式统计。 |
+| GPU 性能 | 单张 RTX 4090，BF16，种子 42。[正式 JSON](results/pa02-1797850068/02-formal.json) 中 16 条记录对应 28 个条件，每项测量 3 轮，共 [84 个样本](analysis/figures/pa02-1797850068/summary/samples.csv)。 |
+| vLLM | [服务日志](results/ref02-1797862509/server.log)记录了 FlashAttention 2。[一次真实请求](results/ref02-1797862509/summary.json)用于核对分页读写，未测服务吞吐量。保留了[安装超时](results/pa02-1797850068/reference/summary.json)和[采样器预热失败](results/ref02-1797862219/server.log)的记录。 |
+| 独立复算 | 仍待另一名组员完成。下载上面的复算包，解压后按[记录表](docs/独立复算说明与记录表.docx)操作，无需租用 GPU。请在组内回传填写好的记录，公开版不含成员姓名和学号。 |
+
+4 条请求各从 16 个 Token 增至 33 个时，在 160 个槽位内，只有每页 8 个槽位能让所有请求首次追加就成功。换成单条 2047 个 Token 的请求，只计算末尾 1 个 Query，紧凑分页每页 8 槽的 CUDA 时延中位数比 32 槽高 7.64%。本组分页路径包含收集和重组 K/V 的开销，24 个分页条件的时延中位数均高于相同输入的连续 SDPA。
+
+![不同块大小下的容量和时延对照](analysis/figures/pa02-1797850068/summary/06-blocks.png)
+
+## 本地复算
+
+从仓库根目录运行以下命令。校验和绘图只读取已有的实验数据。绘图需有支持中文的字体，输出到新目录，重复运行时请更换目录名。
+
+```bash
+python -m pip install pandas numpy "matplotlib>=3.7" "pytest>=8"
+python analysis/performance/runner/verify02.py results/pa02-1797850068/02-smoke.json --stage smoke
+python analysis/performance/runner/verify02.py results/pa02-1797850068/02-formal.json --stage formal
+python analysis/performance/gpu_analysis.py --output-dir analysis/figures/recheck/summary
+python analysis/performance/plot_timings02.py results/pa02-1797850068/02-formal.json --output-dir analysis/figures/recheck/timings
+python -m pytest -q analysis/performance/test_gpu_analysis.py
+```
+
+[数据索引](analysis/performance/本轮数据与复算.md)给出了各字段和计算式。核对时延增幅时使用紧凑分页的 `attention` 中三轮 `cuda_ms`，分别取中位数，以 B=32 为基准。`fragmented_attention` 对应打散分页。
+
+## 本地 CPU 自检
+
+进入含有 `check_cpu.py` 和 `pyproject.toml` 的仓库根目录。使用 Python 3.11 或以上版本，环境中有 PyTorch 和 pytest 时，只需执行
 
 ```bash
 python check_cpu.py
@@ -21,7 +50,7 @@ python -m pip install torch "pytest>=8"
 python check_cpu.py
 ```
 
-## 分工与文件位置
+## 原定分工与文件位置
 
 | 负责人 | 从哪里开始 | 成果放在哪里 |
 |---|---|---|
@@ -31,7 +60,7 @@ python check_cpu.py
 | C  内存与碎片 | [多请求回放](src/inference_labs/kv_cases.py) 中的 `replay_paged` | `analysis/fragmentation/`、`analysis/figures/`，汇总 PPT 到 `docs/` |
 | D  官方实现 | [论文与后端核对](references/README.md) | `references/` 存资料和对照图，`results/` 存日志，`docs/` 存提案 |
 
-先把各自的假设和计划交给 D。A 完成试跑后，把样例 JSON 发给 B、C 调试分析脚本。各自完成报告小节和演示页后，分别交 B、C 汇总。C 从原始数据独立复算 B 的一项 GPU 结果。
+[小组分工与交付清单](docs/PagedAttention%20小组分工与交付清单.docx)记录最初的分工计划。具体要求见[第 02 题题页](topics/02-paged-attention.md)。
 
 ## 安装与联调
 

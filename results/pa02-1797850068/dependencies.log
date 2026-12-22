@@ -1,0 +1,7 @@
+
+libgomp: Invalid value for environment variable OMP_NUM_THREADS
+course /root/autodl-tmp/pa02-1797850068/PagedAttention/src/inference_labs/__init__.py
+transformers 4.57.3
+prometheus-client 0.22.1
+pytest 9.2.0
+safetensors 0.8.0

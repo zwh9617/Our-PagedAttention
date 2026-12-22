@@ -1,5 +1,7 @@
 # D 的论文与官方实现对照
 
+本次实测的成功请求、失败记录和实际后端见 [vLLM 补跑记录](vLLM补跑记录.md)。下面保留原定分工和通用操作示例。
+
 先按 [实验手册](../workflow.md) 汇总一页提案，放在 `docs/`。查阅题页指定的 [PagedAttention 论文](https://arxiv.org/abs/2309.06180) 和 [vLLM 历史分页内核设计](https://docs.vllm.ai/en/v0.32.0/design/paged_attention/)。历史设计只用于理解原理，运行时的后端名称以实际日志为准。
 
 ## 启动与记录

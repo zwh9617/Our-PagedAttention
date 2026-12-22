@@ -1,0 +1,448 @@
+{
+  "stage": "formal",
+  "performance_eligible": true,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "config_commit": null,
+  "case_count": 16,
+  "condition_count": 28,
+  "repeats": 3,
+  "sample_count": 84,
+  "compact_attention_rel_l2": {
+    "511-queries-1-block-8": 0.0007680210677442274,
+    "511-queries-1-block-16": 0.0007680210677442274,
+    "511-queries-1-block-32": 0.0007680210677442274,
+    "511-queries-4-block-8": 0.0007925442251952589,
+    "511-queries-4-block-16": 0.0007925442251952589,
+    "511-queries-4-block-32": 0.0007925442251952589,
+    "2047-queries-1-block-8": 0.0007597686858118722,
+    "2047-queries-1-block-16": 0.0007597686858118722,
+    "2047-queries-1-block-32": 0.0007597686858118722,
+    "2047-queries-4-block-8": 0.0008437906640380537,
+    "2047-queries-4-block-16": 0.0008437906640380537,
+    "2047-queries-4-block-32": 0.0008437906640380537
+  },
+  "conditions": [
+    {
+      "case_id": "511-queries-1-contiguous",
+      "field": "attention",
+      "cuda_ms": {
+        "median": 0.2706559896469116,
+        "min": 0.265855997800827,
+        "max": 0.28431999683380127
+      },
+      "wall_ms": {
+        "median": 0.3322213888168335,
+        "min": 0.30829012393951416,
+        "max": 0.33979862928390503
+      },
+      "peak_allocated_bytes": 8124898304
+    },
+    {
+      "case_id": "511-queries-1-block-8",
+      "field": "attention",
+      "cuda_ms": {
+        "median": 0.5390080213546753,
+        "min": 0.5255680084228516,
+        "max": 0.5409600138664246
+      },
+      "wall_ms": {
+        "median": 0.5844384431838989,
+        "min": 0.5779005587100983,
+        "max": 0.5849972367286682
+      },
+      "peak_allocated_bytes": 8152256000
+    },
+    {
+      "case_id": "511-queries-1-block-8",
+      "field": "fragmented_attention",
+      "cuda_ms": {
+        "median": 0.541920006275177,
+        "min": 0.5227199792861938,
+        "max": 0.5478399991989136
+      },
+      "wall_ms": {
+        "median": 0.5871504545211792,
+        "min": 0.5754716694355011,
+        "max": 0.5919374525547028
+      },
+      "peak_allocated_bytes": 8154823168
+    },
+    {
+      "case_id": "511-queries-1-block-16",
+      "field": "attention",
+      "cuda_ms": {
+        "median": 0.5272319912910461,
+        "min": 0.5184640288352966,
+        "max": 0.5443519949913025
+      },
+      "wall_ms": {
+        "median": 0.570349395275116,
+        "min": 0.5654245615005493,
+        "max": 0.5890354514122009
+      },
+      "peak_allocated_bytes": 8152256000
+    },
+    {
+      "case_id": "511-queries-1-block-16",
+      "field": "fragmented_attention",
+      "cuda_ms": {
+        "median": 0.5256320238113403,
+        "min": 0.5176640152931213,
+        "max": 0.5320640206336975
+      },
+      "wall_ms": {
+        "median": 0.5702674388885498,
+        "min": 0.5675330758094788,
+        "max": 0.5784779787063599
+      },
+      "peak_allocated_bytes": 8156928512
+    },
+    {
+      "case_id": "511-queries-1-block-32",
+      "field": "attention",
+      "cuda_ms": {
+        "median": 0.5360640287399292,
+        "min": 0.5204160213470459,
+        "max": 0.5500159859657288
+      },
+      "wall_ms": {
+        "median": 0.5816332995891571,
+        "min": 0.562962144613266,
+        "max": 0.6058663129806519
+      },
+      "peak_allocated_bytes": 8152256000
+    },
+    {
+      "case_id": "511-queries-1-block-32",
+      "field": "fragmented_attention",
+      "cuda_ms": {
+        "median": 0.5299839973449707,
+        "min": 0.5295680165290833,
+        "max": 0.5354880094528198
+      },
+      "wall_ms": {
+        "median": 0.5765184760093689,
+        "min": 0.5734078586101532,
+        "max": 0.5788691341876984
+      },
+      "peak_allocated_bytes": 8156928512
+    },
+    {
+      "case_id": "511-queries-4-contiguous",
+      "field": "attention",
+      "cuda_ms": {
+        "median": 0.2646079957485199,
+        "min": 0.25097599625587463,
+        "max": 0.2672959864139557
+      },
+      "wall_ms": {
+        "median": 0.30811503529548645,
+        "min": 0.29470399022102356,
+        "max": 0.3109686076641083
+      },
+      "peak_allocated_bytes": 8127057408
+    },
+    {
+      "case_id": "511-queries-4-block-8",
+      "field": "attention",
+      "cuda_ms": {
+        "median": 0.536191999912262,
+        "min": 0.5220159888267517,
+        "max": 0.5668479800224304
+      },
+      "wall_ms": {
+        "median": 0.5800500512123108,
+        "min": 0.5663074553012848,
+        "max": 0.6112083792686462
+      },
+      "peak_allocated_bytes": 8152604160
+    },
+    {
+      "case_id": "511-queries-4-block-8",
+      "field": "fragmented_attention",
+      "cuda_ms": {
+        "median": 0.5320000052452087,
+        "min": 0.5238720178604126,
+        "max": 0.5388799905776978
+      },
+      "wall_ms": {
+        "median": 0.5755312740802765,
+        "min": 0.5728341639041901,
+        "max": 0.5827918648719788
+      },
+      "peak_allocated_bytes": 8157252096
+    },
+    {
+      "case_id": "511-queries-4-block-16",
+      "field": "attention",
+      "cuda_ms": {
+        "median": 0.537056028842926,
+        "min": 0.5112320184707642,
+        "max": 0.540992021560669
+      },
+      "wall_ms": {
+        "median": 0.5817748606204987,
+        "min": 0.5571320652961731,
+        "max": 0.5906336009502411
+      },
+      "peak_allocated_bytes": 8152604160
+    },
+    {
+      "case_id": "511-queries-4-block-16",
+      "field": "fragmented_attention",
+      "cuda_ms": {
+        "median": 0.5307199954986572,
+        "min": 0.5107200145721436,
+        "max": 0.5428799986839294
+      },
+      "wall_ms": {
+        "median": 0.5756281316280365,
+        "min": 0.5649402737617493,
+        "max": 0.590052455663681
+      },
+      "peak_allocated_bytes": 8157276672
+    },
+    {
+      "case_id": "511-queries-4-block-32",
+      "field": "attention",
+      "cuda_ms": {
+        "median": 0.5353919863700867,
+        "min": 0.5260480046272278,
+        "max": 0.5387200117111206
+      },
+      "wall_ms": {
+        "median": 0.5794577300548553,
+        "min": 0.5705654621124268,
+        "max": 0.583600252866745
+      },
+      "peak_allocated_bytes": 8152604160
+    },
+    {
+      "case_id": "511-queries-4-block-32",
+      "field": "fragmented_attention",
+      "cuda_ms": {
+        "median": 0.5417280197143555,
+        "min": 0.5102720260620117,
+        "max": 0.5509759783744812
+      },
+      "wall_ms": {
+        "median": 0.5873404443264008,
+        "min": 0.5588792264461517,
+        "max": 0.5980581045150757
+      },
+      "peak_allocated_bytes": 8157276672
+    },
+    {
+      "case_id": "2047-queries-1-contiguous",
+      "field": "attention",
+      "cuda_ms": {
+        "median": 0.43593600392341614,
+        "min": 0.37196800112724304,
+        "max": 0.441567987203598
+      },
+      "wall_ms": {
+        "median": 0.49461424350738525,
+        "min": 0.41764602065086365,
+        "max": 0.5284696817398071
+      },
+      "peak_allocated_bytes": 8171089408
+    },
+    {
+      "case_id": "2047-queries-1-block-8",
+      "field": "attention",
+      "cuda_ms": {
+        "median": 0.599295973777771,
+        "min": 0.5888640284538269,
+        "max": 0.600383996963501
+      },
+      "wall_ms": {
+        "median": 0.6384588778018951,
+        "min": 0.6367824971675873,
+        "max": 0.6413161754608154
+      },
+      "peak_allocated_bytes": 8278290432
+    },
+    {
+      "case_id": "2047-queries-1-block-8",
+      "field": "fragmented_attention",
+      "cuda_ms": {
+        "median": 0.6377599835395813,
+        "min": 0.5952000021934509,
+        "max": 0.6680960059165955
+      },
+      "wall_ms": {
+        "median": 0.6917715072631836,
+        "min": 0.6504394114017487,
+        "max": 0.711292028427124
+      },
+      "peak_allocated_bytes": 8288784384
+    },
+    {
+      "case_id": "2047-queries-1-block-16",
+      "field": "attention",
+      "cuda_ms": {
+        "median": 0.6106240153312683,
+        "min": 0.5647680163383484,
+        "max": 0.628383994102478
+      },
+      "wall_ms": {
+        "median": 0.6607584655284882,
+        "min": 0.6114915013313293,
+        "max": 0.6754770874977112
+      },
+      "peak_allocated_bytes": 8278278144
+    },
+    {
+      "case_id": "2047-queries-1-block-16",
+      "field": "fragmented_attention",
+      "cuda_ms": {
+        "median": 0.5707520246505737,
+        "min": 0.5646079778671265,
+        "max": 0.5768640041351318
+      },
+      "wall_ms": {
+        "median": 0.6144754588603973,
+        "min": 0.6121248006820679,
+        "max": 0.6166622042655945
+      },
+      "peak_allocated_bytes": 8295059456
+    },
+    {
+      "case_id": "2047-queries-1-block-32",
+      "field": "attention",
+      "cuda_ms": {
+        "median": 0.556768000125885,
+        "min": 0.5481600165367126,
+        "max": 0.5611199736595154
+      },
+      "wall_ms": {
+        "median": 0.5971156060695648,
+        "min": 0.592745840549469,
+        "max": 0.6018467247486115
+      },
+      "peak_allocated_bytes": 8278290432
+    },
+    {
+      "case_id": "2047-queries-1-block-32",
+      "field": "fragmented_attention",
+      "cuda_ms": {
+        "median": 0.5611199736595154,
+        "min": 0.5456960201263428,
+        "max": 0.5639359951019287
+      },
+      "wall_ms": {
+        "median": 0.6011947989463806,
+        "min": 0.5926378071308136,
+        "max": 0.6033480167388916
+      },
+      "peak_allocated_bytes": 8295055360
+    },
+    {
+      "case_id": "2047-queries-4-contiguous",
+      "field": "attention",
+      "cuda_ms": {
+        "median": 0.3524479866027832,
+        "min": 0.32313600182533264,
+        "max": 0.35395199060440063
+      },
+      "wall_ms": {
+        "median": 0.3953687846660614,
+        "min": 0.3620535135269165,
+        "max": 0.3965906798839569
+      },
+      "peak_allocated_bytes": 8177423872
+    },
+    {
+      "case_id": "2047-queries-4-block-8",
+      "field": "attention",
+      "cuda_ms": {
+        "median": 0.6236159801483154,
+        "min": 0.6063039898872375,
+        "max": 0.6394879817962646
+      },
+      "wall_ms": {
+        "median": 0.6671249866485596,
+        "min": 0.6542317569255829,
+        "max": 0.6821714341640472
+      },
+      "peak_allocated_bytes": 8279229952
+    },
+    {
+      "case_id": "2047-queries-4-block-8",
+      "field": "fragmented_attention",
+      "cuda_ms": {
+        "median": 0.6410880088806152,
+        "min": 0.6177600026130676,
+        "max": 0.6426560282707214
+      },
+      "wall_ms": {
+        "median": 0.6861612200737,
+        "min": 0.6705373525619507,
+        "max": 0.6877332925796509
+      },
+      "peak_allocated_bytes": 8295986688
+    },
+    {
+      "case_id": "2047-queries-4-block-16",
+      "field": "attention",
+      "cuda_ms": {
+        "median": 0.642624020576477,
+        "min": 0.6237760186195374,
+        "max": 0.7893440127372742
+      },
+      "wall_ms": {
+        "median": 0.698234885931015,
+        "min": 0.6658323109149933,
+        "max": 0.8814111351966858
+      },
+      "peak_allocated_bytes": 8279242240
+    },
+    {
+      "case_id": "2047-queries-4-block-16",
+      "field": "fragmented_attention",
+      "cuda_ms": {
+        "median": 0.6351040005683899,
+        "min": 0.5816320180892944,
+        "max": 0.6373440027236938
+      },
+      "wall_ms": {
+        "median": 0.683855265378952,
+        "min": 0.6341859698295593,
+        "max": 0.684741884469986
+      },
+      "peak_allocated_bytes": 8296007168
+    },
+    {
+      "case_id": "2047-queries-4-block-32",
+      "field": "attention",
+      "cuda_ms": {
+        "median": 0.5839999914169312,
+        "min": 0.5670400261878967,
+        "max": 0.6048960089683533
+      },
+      "wall_ms": {
+        "median": 0.6348267197608948,
+        "min": 0.617440789937973,
+        "max": 0.6481781601905823
+      },
+      "peak_allocated_bytes": 8279229952
+    },
+    {
+      "case_id": "2047-queries-4-block-32",
+      "field": "fragmented_attention",
+      "cuda_ms": {
+        "median": 0.5907840132713318,
+        "min": 0.567296028137207,
+        "max": 0.6048319935798645
+      },
+      "wall_ms": {
+        "median": 0.6332322955131531,
+        "min": 0.6159842014312744,
+        "max": 0.6506145000457764
+      },
+      "peak_allocated_bytes": 8296011264
+    }
+  ],
+  "source": "/root/autodl-tmp/pa02-1797850068/runs/pa02-1797850068/02-formal.json"
+}

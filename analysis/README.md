@@ -1,5 +1,7 @@
 # 数据分析与复核
 
+本轮 [GPU 结果解读](performance/GPU实验结果解读.md)包含正式矩阵、图表与分析结论。运行命令和原始数据见[本轮数据与复算](performance/本轮数据与复算.md)。[独立复算包](../docs/PagedAttention-组内独立复算包.zip)内附空白记录表，仍待组员独立复核。
+
 从工程根目录运行分析脚本，读取 `results/` 的原始 JSON，图表输出到 `analysis/figures/`。试跑文件用于调试。分析前先核对 `schema_version`、`status`、设备、样本数和正确性记录，保留失败或中断数据。详见 [第 02 题要求](../topics/02-paged-attention.md)。
 
 ## B  性能分析

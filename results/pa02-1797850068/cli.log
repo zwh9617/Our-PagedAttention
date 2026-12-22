@@ -1,0 +1,31 @@
+usage: __main__.py [-h] [--model MODEL] [--draft DRAFT] [--model-revision MODEL_REVISION] [--draft-revision DRAFT_REVISION] [--inputs INPUTS] --output
+                   OUTPUT [--tokens TOKENS] [--repeats REPEATS] [--smoke] [--seed SEED] [--layers LAYERS [LAYERS ...]] [--queries QUERIES]
+                   [--fp8 {float8_e4m3fn,float8_e5m2}] [--base-url BASE_URL] [--served-model SERVED_MODEL] [--apc {on,off}] [--label LABEL]
+                   {01,02,03,04,05,06,serve}
+
+课程入口：运行本地 GPU 项目或采集单个 vLLM 配置。
+
+positional arguments:
+  {01,02,03,04,05,06,serve}
+
+options:
+  -h, --help            show this help message and exit
+  --model MODEL         本地目标快照
+  --draft DRAFT         本地草稿快照
+  --model-revision MODEL_REVISION
+                        记录实际目标快照
+  --draft-revision DRAFT_REVISION
+                        记录实际草稿快照
+  --inputs INPUTS       请求 JSON 数组，或含 requests 的结果文件
+  --output OUTPUT       新建原始结果 JSON
+  --tokens TOKENS       每条生成长度
+  --repeats REPEATS
+  --smoke               允许少于 3 轮，仅用于联调
+  --seed SEED
+  --layers LAYERS [LAYERS ...]
+  --queries QUERIES
+  --fp8 {float8_e4m3fn,float8_e5m2}
+  --base-url BASE_URL
+  --served-model SERVED_MODEL
+  --apc {on,off}        声明服务 APC 开关；如有配置指标则逐项核对
+  --label LABEL         条件标签；配合启动日志记录服务配置

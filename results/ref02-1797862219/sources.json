@@ -1,0 +1,549 @@
+{
+  "vllm/v1/attention/backends/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate_lines": []
+  },
+  "vllm/v1/attention/backends/b12x.py": {
+    "sha256": "43ae518d7c84c05053c296dbfd315683a7526ef2a501dddcf509e3c87be00a8b",
+    "candidate_lines": [
+      259,
+      260,
+      307,
+      308,
+      316,
+      319,
+      320,
+      977,
+      1031,
+      1082,
+      1092
+    ]
+  },
+  "vllm/v1/attention/backends/composite.py": {
+    "sha256": "9de6fa8f882442cfd51bc5cea46046630cb826a79af88914eed0909de66337f9",
+    "candidate_lines": [
+      219,
+      232
+    ]
+  },
+  "vllm/v1/attention/backends/cpu_attn.py": {
+    "sha256": "ffcb1e2b03ceb1d913e10457b1a30366bf630138b0e628616d635c55315d8f09",
+    "candidate_lines": [
+      116,
+      117,
+      212,
+      239,
+      275,
+      276,
+      344,
+      424,
+      451,
+      469,
+      482
+    ]
+  },
+  "vllm/v1/attention/backends/fa_utils.py": {
+    "sha256": "b18fc6eacf113c94adf76633fd17b6b7c745a9d66447ca5d3e39231b11cbb701",
+    "candidate_lines": [
+      26,
+      35,
+      49,
+      52,
+      57,
+      68,
+      349,
+      351,
+      355,
+      356,
+      357,
+      358,
+      361,
+      365,
+      369
+    ]
+  },
+  "vllm/v1/attention/backends/flash_attn.py": {
+    "sha256": "e6637cb5a66c4284a32a634532a9c71c236249aa7f3dfefb34544984fc75663a",
+    "candidate_lines": [
+      52,
+      115,
+      116,
+      185,
+      256,
+      527,
+      528,
+      556,
+      825,
+      961,
+      962,
+      1002,
+      1023,
+      1026,
+      1027,
+      1121,
+      1177,
+      1280,
+      1396,
+      1412,
+      1433,
+      1440,
+      1447,
+      1450,
+      1457,
+      1482,
+      1486,
+      1549,
+      1561,
+      1576,
+      1589,
+      1608,
+      1684,
+      1723
+    ]
+  },
+  "vllm/v1/attention/backends/flash_attn_diffkv.py": {
+    "sha256": "12b2a109c7f422f9278d6960b69e3bea0182616858e88d9b5589d27db490a761",
+    "candidate_lines": [
+      23,
+      97,
+      112,
+      118,
+      221,
+      244,
+      257
+    ]
+  },
+  "vllm/v1/attention/backends/flashinfer.py": {
+    "sha256": "343b949d62db7fc03f6ca0c682e1ec1cb60125461069b081ac1554b7a05214e9",
+    "candidate_lines": [
+      644,
+      674,
+      708,
+      939,
+      1491,
+      1507,
+      1556,
+      1636,
+      1704,
+      1764,
+      1792,
+      2005,
+      2287,
+      2366,
+      2475,
+      2522,
+      2588,
+      2629,
+      2634,
+      2637,
+      2644,
+      2669,
+      2739,
+      2776,
+      2782
+    ]
+  },
+  "vllm/v1/attention/backends/flex_attention.py": {
+    "sha256": "decf2207e4e256134b6c23addf4ba211bfe667577802a7f7439c9abc3f73f61b",
+    "candidate_lines": [
+      159,
+      166,
+      168,
+      198,
+      202,
+      218,
+      224,
+      239,
+      240,
+      253,
+      371,
+      372,
+      413,
+      684,
+      707,
+      711,
+      819,
+      918,
+      1014,
+      1104,
+      1105,
+      1129,
+      1227,
+      1239,
+      1245
+    ]
+  },
+  "vllm/v1/attention/backends/gdn_attn.py": {
+    "sha256": "ce951db92bb58b5b655ff00a89d0ffc68f8fbfb936e1e2a72a5da543cdf9d2f4",
+    "candidate_lines": [
+      663
+    ]
+  },
+  "vllm/v1/attention/backends/hpc_attn.py": {
+    "sha256": "32dbcfd52c147e74984b07ac1ddef00804cde787d7a107726014d885d6fedda8",
+    "candidate_lines": [
+      64,
+      80,
+      204,
+      232,
+      256,
+      404,
+      416,
+      461
+    ]
+  },
+  "vllm/v1/attention/backends/linear_attn.py": {
+    "sha256": "bc42144fcd027434c6a10dc9f4c5f991db8899d387af5f6485402ce097eb0513",
+    "candidate_lines": []
+  },
+  "vllm/v1/attention/backends/mamba1_attn.py": {
+    "sha256": "35bd5b1b9df89171e836f29ca007f2ddbb82fa396285f3ffb39ddf0165fbba7e",
+    "candidate_lines": []
+  },
+  "vllm/v1/attention/backends/mamba2_attn.py": {
+    "sha256": "b0fde58ef5f948274644e7ec6b86ae104e79911a6be2e447b7c3aac0d7dfb879",
+    "candidate_lines": [
+      217,
+      219
+    ]
+  },
+  "vllm/v1/attention/backends/mamba_attn.py": {
+    "sha256": "aea13c0ecc7c8d6a6812fa25e94cb77f0cd312f63e7ae21ced4070983df83de4",
+    "candidate_lines": [
+      730
+    ]
+  },
+  "vllm/v1/attention/backends/recoverssm_metadata.py": {
+    "sha256": "02896a667db0f0308371ceb50048b18e5866c0235d163c0357e9a05dcedb3394",
+    "candidate_lines": [
+      16
+    ]
+  },
+  "vllm/v1/attention/backends/registry.py": {
+    "sha256": "793790be7ad5824835e1dfc7222b2b0637847b66a3d82206d64818191b3eecf4",
+    "candidate_lines": []
+  },
+  "vllm/v1/attention/backends/rocm_aiter_fa.py": {
+    "sha256": "e7980c9c33e456787baa3ed2b5497b48c699df10db7303c18608dc8bd28b6528",
+    "candidate_lines": [
+      167,
+      203,
+      212,
+      287,
+      292,
+      308,
+      391,
+      392,
+      701,
+      703,
+      741,
+      743,
+      776,
+      936,
+      959,
+      970,
+      1002,
+      1003,
+      1016,
+      1021,
+      1056,
+      1069,
+      1111,
+      1200,
+      1221,
+      1267,
+      1270,
+      1318,
+      1348,
+      1389,
+      1449,
+      1451,
+      1489,
+      1527,
+      1539,
+      1542,
+      1558,
+      1569,
+      1622
+    ]
+  },
+  "vllm/v1/attention/backends/rocm_aiter_unified_attn.py": {
+    "sha256": "7b4cfdd5542f0393997b0d172a829598263dedcb0130e6ffb23d5e3e867320cd",
+    "candidate_lines": [
+      195,
+      271,
+      287,
+      317,
+      334,
+      348,
+      394,
+      435
+    ]
+  },
+  "vllm/v1/attention/backends/rocm_attn.py": {
+    "sha256": "b64233b023359bb0500fdcf3b97cb28390cd7ee8e5d6e16661da31818019e86b",
+    "candidate_lines": [
+      58,
+      59,
+      117,
+      125,
+      126,
+      345,
+      428,
+      439,
+      464,
+      485,
+      492,
+      500
+    ]
+  },
+  "vllm/v1/attention/backends/rocm_segmented_attn.py": {
+    "sha256": "315d08ae22f05270b3099a1bc6ae26317f29e42f9d57f6eb287700af34783aaa",
+    "candidate_lines": [
+      254,
+      293,
+      317,
+      328
+    ]
+  },
+  "vllm/v1/attention/backends/short_conv_attn.py": {
+    "sha256": "9cf243d6731046a26b58969c6f28ab526f37e203ae4a33b42dddfa0f3353078d",
+    "candidate_lines": []
+  },
+  "vllm/v1/attention/backends/triton_attn.py": {
+    "sha256": "8c886ae19377949ad98ad8fb492239f25d7f3168b30153c0dc1c1a120f4c44b9",
+    "candidate_lines": [
+      72,
+      73,
+      223,
+      231,
+      232,
+      549,
+      655,
+      679,
+      772,
+      790,
+      805
+    ]
+  },
+  "vllm/v1/attention/backends/triton_attn_diffkv.py": {
+    "sha256": "0e80c0e3b64175719a6548db518b40714468e2a605fa49acc97181d0fdbb02ae",
+    "candidate_lines": [
+      135,
+      143,
+      153,
+      213
+    ]
+  },
+  "vllm/v1/attention/backends/triton_flash_attn.py": {
+    "sha256": "e84ba04a18e5dcee8bcc325598ee1d304b0094b6cf9373ee3910e37cf63bd379",
+    "candidate_lines": []
+  },
+  "vllm/v1/attention/backends/triton_flashinfer.py": {
+    "sha256": "48d5f967e388d4e8d6bbec8d827b44d855346bc2fada28adf65768bf6623527b",
+    "candidate_lines": []
+  },
+  "vllm/v1/attention/backends/turboquant_attn.py": {
+    "sha256": "4c2bd395f12ecc3c33b9d3940a7dc01429c6116475f2c5bd2e3be13f6a3a1182",
+    "candidate_lines": [
+      77,
+      201,
+      202,
+      287,
+      288,
+      385,
+      396,
+      478,
+      504,
+      509,
+      510,
+      512,
+      523,
+      525,
+      605,
+      606,
+      640,
+      641,
+      682,
+      696,
+      711,
+      838,
+      852,
+      874,
+      897,
+      914,
+      968,
+      979,
+      1002,
+      1015,
+      1150,
+      1183,
+      1208
+    ]
+  },
+  "vllm/v1/attention/backends/ultraquant_attn.py": {
+    "sha256": "dbe132fe9f777275363af9361aa99d229cebd6350b00fed770ddcc95612771da",
+    "candidate_lines": [
+      7,
+      114,
+      165,
+      210,
+      221,
+      231,
+      264,
+      286,
+      401,
+      441,
+      445,
+      462,
+      479,
+      510,
+      517,
+      576
+    ]
+  },
+  "vllm/v1/attention/backends/utils.py": {
+    "sha256": "948d12a45b4b58452af69a629de4ceae37f35aff5057f338acb13fcc8e0c71e4",
+    "candidate_lines": [
+      518,
+      592,
+      594,
+      613,
+      621,
+      623,
+      629,
+      632,
+      647,
+      724,
+      1164,
+      1180,
+      1191,
+      1195
+    ]
+  },
+  "vllm/v1/attention/backends/zentorch_sdpa.py": {
+    "sha256": "d4abde40911d6b32b3d0ec252de1ed447dd751c8c3974d1806e48983efa78cd4",
+    "candidate_lines": []
+  },
+  "vllm/v1/worker/block_table.py": {
+    "sha256": "4068aea7336627f809def92f45401659d7c7c592d4da5dace6a11c90e7850c4a",
+    "candidate_lines": [
+      80,
+      85,
+      111,
+      125,
+      134,
+      139,
+      151,
+      172,
+      173,
+      174,
+      182,
+      185,
+      186,
+      190,
+      194,
+      198,
+      247,
+      264,
+      265,
+      268,
+      269,
+      272,
+      273,
+      276,
+      277,
+      280,
+      281,
+      289,
+      290,
+      293,
+      294,
+      297,
+      298,
+      302,
+      401,
+      406,
+      421,
+      423
+    ]
+  },
+  "vllm/v1/worker/gpu_model_runner.py": {
+    "sha256": "4cf95efe4ea8caa3110dcd231ff95ceb97e8136f5056e6bdd388300a484c4a81",
+    "candidate_lines": [
+      197,
+      513,
+      1357,
+      1450,
+      1940,
+      2144,
+      2300,
+      2408,
+      2493,
+      2520,
+      2530,
+      2549,
+      3628,
+      3696,
+      3697,
+      3698,
+      3893,
+      3899,
+      3900,
+      3902,
+      3904,
+      3906,
+      3915,
+      3917,
+      3923,
+      3924,
+      4071,
+      4197,
+      4201,
+      4282,
+      4385,
+      4506,
+      4612,
+      4614,
+      4615,
+      4622,
+      4624,
+      4625,
+      5524,
+      5528,
+      5748,
+      5839,
+      5973,
+      7148,
+      7190,
+      7221
+    ]
+  },
+  "vllm/v1/core/encoder_cache_manager.py": {
+    "sha256": "7ac571f00af4fb2ac7f0ef1206ca5c380043676adefd0cff242dd7142806dbc3",
+    "candidate_lines": []
+  },
+  "vllm/v1/core/kv_cache_manager.py": {
+    "sha256": "d08315437c6b07040d1b7e12d7bd7d6e966c976a286f05a9788098cfdd9754c7",
+    "candidate_lines": [
+      183
+    ]
+  },
+  "vllm/v1/core/single_type_kv_cache_manager.py": {
+    "sha256": "fe38816a388bb5b615231f621adc208e3893d20349865d041cc4f646d4d89b0a",
+    "candidate_lines": [
+      913,
+      1872,
+      2078,
+      2105
+    ]
+  },
+  "vllm/v1/attention/selector.py": {
+    "sha256": "30cd098367da4795e092035b7ba0287ba5acc4cc080f8275a6f048d7fa7c7028",
+    "candidate_lines": []
+  },
+  "vllm/platforms/cuda.py": {
+    "sha256": "18ae1dfc34848afcade72821892db50fd3a2e3a57b48829521cc263e3f877caa",
+    "candidate_lines": []
+  }
+}

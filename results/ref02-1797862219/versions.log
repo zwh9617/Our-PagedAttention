@@ -1,0 +1,1 @@
+{"python": "3.12.3", "prefix": "/root/autodl-tmp/ref02-env/venv", "torch": "2.13.0+cu130", "cuda": "13.0", "transformers": "5.19.0", "vllm": "0.32.0", "cuda_devices": 1, "name": "NVIDIA GeForce RTX 4090", "memory_mib": 24080, "bf16": true}

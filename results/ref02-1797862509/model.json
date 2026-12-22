@@ -1,0 +1,9 @@
+{
+  "repo": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "path": "/root/autodl-tmp/models/verified-qwen3-4b",
+  "source": "https://modelscope.cn/models/Qwen/Qwen3-4B",
+  "source_revision": "master",
+  "downloaded_checked_at": 1797849989,
+  "rechecked_at": "2026-12-21T14:15:37.368825+00:00"
+}
