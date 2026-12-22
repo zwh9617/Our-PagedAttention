@@ -62,4 +62,4 @@ python analysis/performance/gpu_analysis.py
 python -m pytest -q analysis/performance/test_gpu_analysis.py
 ```
 
-[运行档案](本轮数据与复算.md) 保留了环境警告和 vLLM 补跑记录。上述复算仅读取既有测量，另一位同学的独立复核仍需单独记录。
+[运行档案](本轮数据与复算.md) 保留了环境警告和 vLLM 补跑记录。另一名组员已用 Python 从原始 JSON 独立复算了 S=2047、Q=1 的紧凑分页结果。B=8 比 B=32 多用 0.042528 ms，相对增幅为 7.64%，与报告一致。此次核对使用已有样本，未新增 GPU 测量。

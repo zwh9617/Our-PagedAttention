@@ -12,7 +12,7 @@
 | GPU 正确性 | [试跑](results/pa02-1797850068/02-smoke.json)使用 Qwen3-4B 第 0 层真实张量，14 个条件通过检查。试跑用时不参与正式统计。 |
 | GPU 性能 | 单张 RTX 4090，BF16，种子 42。[正式 JSON](results/pa02-1797850068/02-formal.json) 中 16 条记录对应 28 个条件，每项测量 3 轮，共 [84 个样本](analysis/figures/pa02-1797850068/summary/samples.csv)。 |
 | vLLM | [服务日志](results/ref02-1797862509/server.log)记录了 FlashAttention 2。[一次真实请求](results/ref02-1797862509/summary.json)用于核对分页读写，未测服务吞吐量。保留了[安装超时](results/pa02-1797850068/reference/summary.json)和[采样器预热失败](results/ref02-1797862219/server.log)的记录。 |
-| 独立复算 | 仍待另一名组员完成。下载上面的复算包，解压后按[记录表](docs/独立复算说明与记录表.docx)操作，无需租用 GPU。请在组内回传填写好的记录，公开版不含成员姓名和学号。 |
+| 独立复算 | 已完成。另一名组员从[正式 JSON](results/pa02-1797850068/02-formal.json)独立复算表 3-3 中的紧凑分页结果，B=8 相比 B=32 的 CUDA 时延中位数增加 7.64%，与报告一致。详见[复算过程](analysis/performance/本轮数据与复算.md)。 |
 
 4 条请求各从 16 个 Token 增至 33 个时，在 160 个槽位内，只有每页 8 个槽位能让所有请求首次追加就成功。换成单条 2047 个 Token 的请求，只计算末尾 1 个 Query，紧凑分页每页 8 槽的 CUDA 时延中位数比 32 槽高 7.64%。本组分页路径包含收集和重组 K/V 的开销，24 个分页条件的时延中位数均高于相同输入的连续 SDPA。
 
